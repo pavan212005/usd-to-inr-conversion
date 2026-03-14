@@ -32,6 +32,24 @@
         <br>
         <button onclick="convert()">convert</button>
     </div>
+    <script>
+async function convert() {
+
+let usd = document.getElementById("usd").value;
+
+let response = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+
+let data = await response.json();
+
+let rate = 83.0;
+
+let inr = usd * rate;
+
+document.getElementById("result").innerHTML =
+usd + " USD = " + inr.toFixed(2) + " INR";
+    
+}
+</script>
     
 </body>
 </html>
